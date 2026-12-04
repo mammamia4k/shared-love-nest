@@ -55,7 +55,7 @@ export function Plans() {
     if (error) { toast.error("Plan kaydedilemedi. Tekrar deneyin."); return; }
     if (date) {
       setSelected(date);
-      const [year, month] = date.split("-").map(Number);
+      const [year = view.year, month = view.month + 1] = date.split("-").map(Number);
       setView({ year, month: month - 1 });
     }
     reset();
